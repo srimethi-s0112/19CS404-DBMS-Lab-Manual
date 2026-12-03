@@ -230,7 +230,7 @@ HAVING AVG(income)>500000;
 
 <img width="582" height="495" alt="image" src="https://github.com/user-attachments/assets/67fa52c1-e8ee-4a38-8105-c86713b57507" />
 
-## Screenshot of Module 3 SEB Completion Grades 
+## Screenshot of Module 4 SEB Completion Grades 
 
 <img width="1063" height="96" alt="image" src="https://github.com/user-attachments/assets/dd326d99-589f-4c93-8885-0f8168d61784" />
 
