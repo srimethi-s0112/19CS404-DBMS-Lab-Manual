@@ -46,115 +46,197 @@ HAVING condition;
 
 **Output:**
 
-![Output1](output.png)
+How many prescriptions were written in each frequency category (e.g., once daily, twice daily)?
+```
+SELECT 
+Frequency,
+COUNT(*) AS TotalPrescriptions
+FROM 
+Prescriptions
+GROUP BY
+Frequency
+ORDER BY
+Frequency ASC;
+```
+**output**
+
+<img width="1216" height="595" alt="image" src="https://github.com/user-attachments/assets/2f4b48e2-f586-48cc-8a2d-ca9e95a42b8e" />
+
+
 
 **Question 2**
----
--- Paste Question 2 here
+How many medical records were created in each month?
 
-```sql
--- Paste your SQL code below for Question 2
+```
+SELECT 
+strftime('%Y-%m',Date) AS Month,
+COUNT(*) AS TotalRecords
+FROM
+MedicalRecords
+GROUP BY
+Month
+ORDER BY
+Month;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="625" height="501" alt="image" src="https://github.com/user-attachments/assets/91258e4b-9851-4e84-902c-253d15249814" />
+
+
 
 **Question 3**
----
--- Paste Question 3 here
-
-```sql
--- Paste your SQL code below for Question 3
+What is the average dosage prescribed for each medication?
+```
+SELECT
+Medication,
+AVG(Dosage) AS AvgDosage
+FROM
+Prescriptions
+GROUP BY
+Medication
+ORDER BY
+Medication;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="623" height="817" alt="image" src="https://github.com/user-attachments/assets/4f618b3c-a686-485d-9f7a-8b63c51f5cf1" />
+
 
 **Question 4**
----
--- Paste Question 4 here
+Write a SQL query to find the number of employees whose age is greater than 32.
 
-```sql
--- Paste your SQL code below for Question 4
+Sample table: employee
+
+id name age address salary Paul 32 California 20000 4 Mark 25 Richtown 65000 5 David 27 Texas 85000
+
+```
+SELECT COUNT(*) AS COUNT
+FROM employee
+WHERE age>32;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="397" height="372" alt="image" src="https://github.com/user-attachments/assets/9d56d163-d37f-41e4-a26c-355487e4e062" />
+
+
 
 **Question 5**
----
--- Paste Question 5 here
+Write a SQL query to find the average length of email addresses (in characters):
 
-```sql
--- Paste your SQL code below for Question 5
+Table: customer
+
+name type
+
+```
+SELECT AVG(LENGTH(email)) AS avg_email_length
+FROM customer;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="457" height="367" alt="image" src="https://github.com/user-attachments/assets/c975a7d1-9eb5-4051-93fa-0094a3e70ec5" />
+
+
+
 
 **Question 6**
----
--- Paste Question 6 here
 
-```sql
--- Paste your SQL code below for Question 6
+Write a SQL query to find the shortest email address in the customer table?
+
+Table: customer
+
+name type
+
+id INTEGER name TEXT
+city TEXT email TEXT phone INTEGER
+
+```
+SELECT name, email, LENGTH(email) AS min_email_length
+FROM customer
+ORDER BY min_email_length ASC
+LIMIT 1;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1015" height="370" alt="image" src="https://github.com/user-attachments/assets/b320891e-dbcd-4215-a44a-ec3814f5fba2" />
+
 
 **Question 7**
----
--- Paste Question 7 here
 
-```sql
--- Paste your SQL code below for Question 7
+Write a SQL query to find the minimum purchase amount.
+
+Sample table: orders ord_no purch_amt ord_date customer_id salesman_id
+
+70001 150.5 2012-10-05 3005 5002 70009 270.65 2012-09-10 3001 5005 70002 65.26 2012-10-05 3002 5001
+
+```
+SELECT MIN(purch_amt) AS MINIMUM
+FROM orders;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="360" height="380" alt="image" src="https://github.com/user-attachments/assets/2c4dc1a0-6718-40f4-96c6-1ed3f03d5496" />
+
+
 
 **Question 8**
----
--- Paste Question 8 here
+Write the SQL query that achieves the grouping of data by city, calculates the total income for each city, and includes only those cities where the total income sum is greater than 200,000.
 
-```sql
--- Paste your SQL code below for Question 8
+```
+SELECT city, SUM(Income) AS Income
+FROM employee
+GROUP BY city
+HAVING SUM(Income)>200000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="580" height="597" alt="image" src="https://github.com/user-attachments/assets/894e67f1-97ce-4f9f-98ac-9483f89139ad" />
+
+
 
 **Question 9**
----
--- Paste Question 9 here
+Write the SQL query that accomplishes the grouping of data by age intervals using the expression (age/5)5, calculates the minimum age for each group, and excludes groups where the minimum age is not less than 25.
 
-```sql
--- Paste your SQL code below for Question 9
+```
+SELECT (age/5)*5 AS age_group, MIN(age)
+FROM customer1
+GROUP BY (age/5)*5 
+HAVING MIN(age)<25;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="561" height="367" alt="image" src="https://github.com/user-attachments/assets/18f359cb-58da-4613-8d0b-bd70e92a451b" />
+
+
 
 **Question 10**
----
--- Paste Question 10 here
+Write the SQL query that achieves the grouping of data by city, calculates the average income for each city, and includes only those cities where the average income is greater than 500,000.
 
-```sql
--- Paste your SQL code below for Question 10
+```
+SELECT city, AVG(income)
+FROM employee
+GROUP BY city
+HAVING AVG(income)>500000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="582" height="495" alt="image" src="https://github.com/user-attachments/assets/67fa52c1-e8ee-4a38-8105-c86713b57507" />
+
+## Screenshot of Module 3 SEB Completion Grades 
+
+<img width="1063" height="96" alt="image" src="https://github.com/user-attachments/assets/dd326d99-589f-4c93-8885-0f8168d61784" />
+
+
+
+
 
 
 ## RESULT
